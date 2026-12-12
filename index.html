@@ -9,31 +9,31 @@
 :root{--bg:#faf8f4;--surface:#fff;--surface2:#f3f0e8;--ink:#1c1a17;--muted:#6f6a61;--faint:#a39c8d;--line:rgb(28 26 23/.09);--accent:#c73e1d;--glass-bg:rgb(255 255 255/.55);--glass-border:rgb(255 255 255/.65);--glass-rim:rgb(255 255 255/.8);--glass-shadow:0 12px 32px rgb(60 45 25/.14),0 2px 8px rgb(60 45 25/.08);--ease:cubic-bezier(.32,.72,.24,1)}
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--surface:#201d17;--surface2:#2a261e;--ink:#f0ece2;--muted:#a39c8d;--faint:#6f6a61;--line:rgb(240 236 226/.1);--accent:#e05a35;--glass-bg:rgb(44 40 32/.55);--glass-border:rgb(255 255 255/.14);--glass-rim:rgb(255 255 255/.22);--glass-shadow:0 12px 32px rgb(0 0 0/.45),0 2px 8px rgb(0 0 0/.3)}}
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 body{margin:0;color:var(--ink);line-height:1.7;font-size:16px;font-variant-numeric:tabular-nums;
- background:var(--bg);-webkit-font-smoothing:antialiased}
+ background:var(--bg);-webkit-font-smoothing:antialiased;
  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px 380px at 85% -5%,rgb(199 62 29/.10),transparent 65%),radial-gradient(640px 440px at -10% 30%,rgb(214 164 65/.10),transparent 65%)}
 @media (prefers-color-scheme:dark){body::before{background:radial-gradient(560px 380px at 85% -5%,rgb(224 90 53/.14),transparent 65%),radial-gradient(640px 440px at -10% 30%,rgb(214 164 65/.08),transparent 65%)}}
 .wrap{max-width:880px;margin:0 auto;padding:40px 24px 64px}
-.kicker{font-size:12px;letter-spacing:.18em;color:var(--muted);margin:0 0 8px}
-h1{font-size:36px;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.25}
-.lede{color:var(--muted);margin:16px 0 0;max-width:38em}
-h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+h1{text-wrap:balance;font-size:36px;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.25}
+.lede{text-wrap:pretty;color:var(--muted);margin:16px 0 0;max-width:38em}
+h2{text-wrap:balance;font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
 h3{font-size:16px;margin:24px 0 8px}
 section{border-top:1px solid var(--line);padding:40px 0 8px;margin-top:40px;scroll-margin-top:88px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 16px;max-width:40em}
+.sub{text-wrap:pretty;color:var(--muted);font-size:14px;margin:0 0 16px;max-width:40em}
 button,input,select{font:inherit;color:inherit}
 button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;
  transition:transform .15s var(--ease),background .2s var(--ease);-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.97)}
-button:hover{background:var(--surface2)}
 button.primary{color:#fff;border:0;font-weight:600;min-height:52px;padding:8px 24px;
  background:rgb(199 62 29/.92);
  backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
  box-shadow:0 10px 24px rgb(199 62 29/.28),inset 0 1px 0 rgb(255 255 255/.45),inset 0 -1px 0 rgb(0 0 0/.12)}
-button.primary:hover{background:rgb(199 62 29/.96)}
+@media (hover:hover){button:hover{background:var(--surface2)}button.primary:hover{background:rgb(199 62 29/.96)}nav.chips a:hover{color:var(--ink)}.legend button:hover{background:var(--surface2);color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){button,nav.chips a,ol.plays li,.era{transition:none}button:active,nav.chips a:active{transform:none}}
-button:disabled{opacity:.45;cursor:default}
+button:disabled{opacity:.45;cursor:default}button:disabled:active{transform:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input[type=date]{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .drop{border:1.5px dashed var(--faint);border-radius:28px;padding:24px;text-align:center;margin-top:24px;background:color-mix(in srgb,var(--surface) 55%,transparent)}
 .drop.over{border-color:var(--accent)}
@@ -47,11 +47,10 @@ nav.chips{position:sticky;top:12px;z-index:5;display:flex;gap:4px;overflow-x:aut
  background:var(--glass-bg);
  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
  box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-rim),inset 0 -1px 0 rgb(255 255 255/.12);
- scrollbar-width:none}
+ scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:16px}
 nav.chips::-webkit-scrollbar{display:none}
 nav.chips a{flex:0 0 auto;color:var(--muted);text-decoration:none;border-radius:22px;padding:8px 16px;font-size:14px;font-weight:500;min-height:44px;display:flex;align-items:center;
  transition:background .2s var(--ease),color .2s var(--ease),transform .15s var(--ease);-webkit-tap-highlight-color:transparent}
-nav.chips a:hover{color:var(--ink)}
 nav.chips a:active{background:rgb(255 255 255/.75);color:var(--ink);transform:scale(.96);
  box-shadow:0 1px 4px rgb(60 45 25/.12),inset 0 1px 0 #fff}
 @media (prefers-color-scheme:dark){nav.chips a:active{background:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}}
@@ -63,20 +62,22 @@ nav.chips a:active{background:rgb(255 255 255/.75);color:var(--ink);transform:sc
 .stats div b{font-size:24px;display:block;line-height:1.3}
 .stats div span{font-size:12px;color:var(--muted)}
 ol.plays{list-style:none;margin:16px 0;padding:0}
-ol.plays li{display:grid;grid-template-columns:56px 1fr auto;gap:16px;padding:8px;border-bottom:1px solid var(--line);align-items:baseline;border-radius:12px;transition:background .15s var(--ease)}
+ol.plays li{display:grid;grid-template-columns:56px 1fr auto;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline;border-radius:12px;transition:background .15s var(--ease)}
 ol.plays li:active{background:var(--surface2)}
 ol.plays time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+ol.plays li>span{min-width:0;overflow-wrap:break-word}
 ol.plays .t{font-weight:600}
 ol.plays .a{color:var(--muted);font-size:14px}
 ol.plays .d{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
-.skipmark{color:var(--accent);font-size:12px;border:1px solid var(--accent);border-radius:999px;padding:0 8px;margin-left:8px;white-space:nowrap}
+.skipmark{color:var(--muted);font-size:12px;background:var(--surface2);border-radius:999px;padding:2px 8px;margin-left:8px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th,td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:600;font-size:12px}
+th:last-child,td:last-child{padding-right:0}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{height:8px;background:var(--line);border-radius:4px;min-width:64px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent)}
-.era{padding:16px 8px;border-bottom:1px solid var(--line);border-radius:12px;scroll-margin-top:96px;transition:background .3s var(--ease)}
+.era{padding:16px 0;border-bottom:1px solid var(--line);border-radius:12px;scroll-margin-top:96px;transition:background .2s var(--ease)}
 .era.flash{background:rgb(199 62 29/.08)}
 .era .dot{width:12px;height:12px;display:inline-block;border-radius:3px;margin-right:8px;vertical-align:-1px}
 .era b{font-size:18px}
@@ -84,7 +85,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin:8px 0}
 .legend i{width:12px;height:12px;display:inline-block;border-radius:3px;margin-right:8px;vertical-align:-1px}
 .legend button{min-height:44px;padding:4px 12px;border:0;background:transparent;color:var(--muted);font-size:13px;border-radius:999px}
-.legend button:hover{background:var(--surface2);color:var(--ink)}
 .empty{color:var(--muted);font-size:14px;background:var(--surface2);border-radius:20px;padding:16px}
 .today{margin-top:24px;background:var(--surface);border-radius:28px;padding:24px;box-shadow:0 1px 2px rgb(60 45 25/.05),0 12px 32px rgb(60 45 25/.07)}
 .today .kind{color:var(--accent);font-size:13px;font-weight:600;margin:0 0 8px}
@@ -132,37 +132,37 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:v
 <button id="y3Btn" type="button">3年前の今日</button>
 <button id="randBtn" type="button">ランダムな日</button>
 </div>
-<div id="dayOut"><p class="empty">履歴を読み込むと、ここにその日の再生が並びます。</p></div>
+<div id="dayOut"><p class="empty">上の「ファイルを選ぶ」から履歴を読み込むか、「デモデータで試す」を押すと、ここにその日の再生が並びます。</p></div>
 </section>
 
 <section id="eras">
 <h2>時代区分</h2>
 <p class="sub">月ごとに最も長く聴いたアーティストを帯で並べ、支配者が替わる境目を「時代」として区切ります。</p>
-<div id="eraOut"><p class="empty">履歴を読み込むと時代区分が表示されます。</p></div>
+<div id="eraOut"><p class="empty">月ごとの最多アーティストの帯と、時代の境目がここに並びます。</p></div>
 </section>
 
 <section id="buried">
 <h2>埋もれた名曲</h2>
 <p class="sub">過去によく聴いたのに、履歴の最新日から1年以上聴いていない曲です。</p>
-<div id="buriedOut"><p class="empty">履歴を読み込むと発掘リストが表示されます。</p></div>
+<div id="buriedOut"><p class="empty">8回以上聴いて1年以上空いた曲が、ここに並びます。</p></div>
 </section>
 
 <section id="comeback">
 <h2>離脱と復帰</h2>
 <p class="sub">よく聴いていた時期のあと半年以上空白があり、また聴くようになったアーティストです。</p>
-<div id="comebackOut"><p class="empty">履歴を読み込むと表示されます。</p></div>
+<div id="comebackOut"><p class="empty">半年以上の空白から戻ってきたアーティストが、ここに並びます。</p></div>
 </section>
 
 <section id="skip">
 <h2>スキップ法医学</h2>
 <p class="sub">どの曲を、どれくらいの割合で、何秒で飛ばしているか。曲の長さは履歴にないため、位置は秒数で示します。</p>
-<div id="skipOut"><p class="empty">履歴を読み込むと表示されます。</p></div>
+<div id="skipOut"><p class="empty">終わり方の内訳と、飛ばされがちな曲がここに並びます。</p></div>
 </section>
 
 <section id="anniv">
 <h2>初聴取記念日</h2>
 <p class="sub">今日が、初めて聴いた日からちょうど何年かに当たる曲です。直近7日以内の記念日も添えます。</p>
-<div id="annivOut"><p class="empty">履歴を読み込むと表示されます。</p></div>
+<div id="annivOut"><p class="empty">今日から7日以内の初聴取記念日が、ここに並びます。</p></div>
 </section>
 
 <section id="card">
@@ -565,7 +565,7 @@ function renderDay(dk){
   var d=new Date(dk+"T12:00:00");
   var head="<h3>"+d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日</h3>";
   if(!s.plays.length){
-    out.innerHTML=head+'<p class="empty">この日の再生記録はありません。</p>';return;
+    out.innerHTML=head+'<p class="empty">この日の再生記録はありません。「ランダムな日」で記録のある日へ移れます。</p>';return;
   }
   var html=head+"<p class=\"sub\">"+s.plays.length+"件・合計"+fmtDur(s.totalMs)+
     (s.topArtist?"・最も長く聴いたのは "+esc(s.topArtist):"")+
@@ -586,14 +586,13 @@ function renderEras(){
   if(!agg){return}
   var months=monthList(agg),eras=computeEras(agg);
   if(!months.length){out.innerHTML='<p class="empty">データが不足しています。</p>';return}
-  var W=832,H=136,padL=8,padR=8,bandY=24,bandH=36,baseY=108;
+  var W=832,H=140,padL=8,padR=8,bandY=8,bandH=40,baseY=112;
   var bw=(W-padL-padR)/months.length;
   var maxMs=Math.max.apply(null,months.map(function(mk){return agg.months[mk].ms}));
   var svg='<svg viewBox="0 0 '+W+" "+H+'" width="100%" role="img" aria-label="月ごとの最多再生アーティストの帯と月間再生時間の棒グラフ">';
-  svg+='<text x="'+padL+'" y="14">帯の色は、その月に最も長く聴いたアーティスト</text>';
   // 棒グラフの目盛り線（最大・半分）と軸
   [1,0.5].forEach(function(f){
-    var gy=baseY-36*f;
+    var gy=baseY-40*f;
     svg+='<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="var(--line)" stroke-width="1"/>';
     svg+='<text x="'+(W-padR)+'" y="'+(gy-4)+'" text-anchor="end">'+fmtHours(maxMs*f)+"</text>";
   });
@@ -601,15 +600,14 @@ function renderEras(){
     var dom=dominantOfMonth(agg,mk);
     var x=padL+i*bw;
     svg+='<rect x="'+x.toFixed(1)+'" y="'+bandY+'" width="'+Math.max(1,bw-0.5).toFixed(1)+'" height="'+bandH+'" rx="2" fill="'+artistColor(dom)+'"><title>'+fmtMonth(mk)+" 最多: "+esc(agg.artists[dom].name)+"</title></rect>";
-    var bh=(agg.months[mk].ms/maxMs)*36;
-    svg+='<rect x="'+x.toFixed(1)+'" y="'+(baseY-bh).toFixed(1)+'" width="'+Math.max(1,bw-0.5).toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="var(--muted)" opacity="0.55"><title>'+fmtMonth(mk)+" "+fmtHours(agg.months[mk].ms)+"</title></rect>";
+    var bh=(agg.months[mk].ms/maxMs)*40;
+    svg+='<rect x="'+x.toFixed(1)+'" y="'+(baseY-bh).toFixed(1)+'" width="'+Math.max(1,bw-0.5).toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+(agg.months[mk].ms===maxMs?"var(--accent)":"var(--muted)")+'" opacity="'+(agg.months[mk].ms===maxMs?"1":"0.55")+'"><title>'+fmtMonth(mk)+" "+fmtHours(agg.months[mk].ms)+"</title></rect>";
     if(mk.slice(5,7)==="01"||i===0)
       svg+='<text x="'+x.toFixed(1)+'" y="'+(baseY+16)+'">'+mk.slice(0,4)+"年</text>";
   });
   svg+='<line x1="'+padL+'" y1="'+baseY+'" x2="'+(W-padR)+'" y2="'+baseY+'" stroke="var(--muted)" stroke-width="1" opacity="0.6"/>';
-  svg+='<text x="'+padL+'" y="'+(baseY+16)+'"></text>';
   svg+="</svg>";
-  svg+='<p class="note" style="margin:0">下の棒は月間再生時間（最大 '+fmtHours(maxMs)+'）。凡例のアーティスト名をタップすると、その時代へ移動します。</p>';
+  svg+='<p class="note" style="margin:0">下の棒は月間再生時間で、朱色が最も長く聴いた月です。凡例の名前をタップすると、その時代へ移動します。</p>';
   var seen={},legend="";
   eras.forEach(function(er,ei){
     if(seen[er.artistIdx])return; seen[er.artistIdx]=1;
@@ -680,7 +678,7 @@ function renderSkip(){
     ]);
   }
   function skipTable(title,rows,extra){
-    if(!rows.length)return "<h3>"+title+'</h3><p class="empty">該当なし</p>';
+    if(!rows.length)return "<h3>"+title+'</h3><p class="empty">条件に合う曲はありませんでした。</p>';
     return "<h3>"+title+"</h3>"+trackTable(rows,[
       {label:"曲",cell:nameCell},
       {label:"再生",num:true,cell:function(r){return r.n+"回"}},
@@ -709,7 +707,7 @@ function reasonLabel(r){
 function renderAnniv(){
   var out=$("annivOut"); if(!agg)return;
   var rows=anniversaries(agg,new Date(),7);
-  if(!rows.length){out.innerHTML='<p class="empty">今日から7日以内に初聴取記念日はありません。</p>';return}
+  if(!rows.length){out.innerHTML='<p class="empty">今日から7日以内に初聴取記念日はありません。また来週開くと、次の記念日が近づいています。</p>';return}
   out.innerHTML=trackTable(rows,[
     {label:"曲",cell:nameCell},
     {label:"初聴取",num:true,cell:function(r){return fmtDate(r.first)}},
@@ -887,8 +885,14 @@ $("demoBtn").addEventListener("click",async function(){
 });
 $("clearBtn").addEventListener("click",async function(){
   await idbClear();agg=null;renderMeta();$("todayOut").innerHTML="";
-  ["dayOut","eraOut","buriedOut","comebackOut","skipOut","annivOut"].forEach(function(id){
-    $(id).innerHTML='<p class="empty">履歴を読み込むと表示されます。</p>'});
+  var empties={dayOut:"上の「ファイルを選ぶ」から履歴を読み込むか、「デモデータで試す」を押すと、ここにその日の再生が並びます。",
+    eraOut:"月ごとの最多アーティストの帯と、時代の境目がここに並びます。",
+    buriedOut:"8回以上聴いて1年以上空いた曲が、ここに並びます。",
+    comebackOut:"半年以上の空白から戻ってきたアーティストが、ここに並びます。",
+    skipOut:"終わり方の内訳と、飛ばされがちな曲がここに並びます。",
+    annivOut:"今日から7日以内の初聴取記念日が、ここに並びます。"};
+  Object.keys(empties).forEach(function(id){
+    $(id).innerHTML='<p class="empty">'+empties[id]+"</p>"});
   $("clearBtn").hidden=true;
   setStatus("保存した集計を消しました。");
 });
