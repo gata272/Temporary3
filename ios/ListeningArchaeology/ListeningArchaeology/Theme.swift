@@ -51,7 +51,7 @@ struct SectionLabel: View {
             Text(title).font(.subheadline.weight(.semibold))
             Spacer()
             if let detail {
-                Text(detail).font(.caption).foregroundStyle(.secondary)
+                Text(detail).font(.caption).foregroundStyle(.secondary).monospacedDigit()
             }
         }
     }
@@ -67,6 +67,7 @@ struct InfoRow: View {
             Text(label).foregroundStyle(.secondary)
             Spacer()
             Text(value)
+                .monospacedDigit()
                 .multilineTextAlignment(.trailing)
                 .textSelection(.enabled)
         }
@@ -96,6 +97,29 @@ enum Format {
 
     static func percent(_ ratio: Double) -> String {
         String(format: "%.1f%%", ratio * 100)
+    }
+
+    /// 3桁区切りの数（総再生回数など）。
+    static func count(_ n: Int) -> String {
+        let f = NumberFormatter()
+        f.numberStyle = .decimal
+        return f.string(from: NSNumber(value: n)) ?? "\(n)"
+    }
+
+    /// "2023-02-19" を「2023年2月19日」に。読めなければそのまま返す。
+    static func japaneseDay(_ key: String) -> String {
+        let parts = key.split(separator: "-")
+        guard parts.count == 3, let y = Int(parts[0]),
+              let m = Int(parts[1]), let d = Int(parts[2]) else { return key }
+        return "\(y)年\(m)月\(d)日"
+    }
+
+    /// "2023-02" を「2023年2月」に。
+    static func japaneseMonth(_ key: String) -> String {
+        let parts = key.split(separator: "-")
+        guard parts.count == 2, let y = Int(parts[0]),
+              let m = Int(parts[1]) else { return key }
+        return "\(y)年\(m)月"
     }
 }
 
