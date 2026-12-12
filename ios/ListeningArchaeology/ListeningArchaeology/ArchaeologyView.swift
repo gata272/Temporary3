@@ -491,13 +491,17 @@ struct ArchaeologyView: View {
 
     // MARK: - 月ごとの再生時間（焦点は最大の月1つだけ朱色）
 
-    @ViewBuilder
-    private func monthlySection(_ aggregate: ListeningAggregate) -> some View {
+    private func monthlyTotals(_ aggregate: ListeningAggregate) -> [(month: String, ms: Int)] {
         var byMonth: [String: Int] = [:]
         for (day, stat) in aggregate.days where day.count >= 7 {
             byMonth[String(day.prefix(7)), default: 0] += stat.msPlayed
         }
-        let months = byMonth.keys.sorted().map { (month: $0, ms: byMonth[$0] ?? 0) }
+        return byMonth.keys.sorted().map { (month: $0, ms: byMonth[$0] ?? 0) }
+    }
+
+    @ViewBuilder
+    private func monthlySection(_ aggregate: ListeningAggregate) -> some View {
+        let months = monthlyTotals(aggregate)
         if months.count >= 2, let peak = months.max(by: { $0.ms < $1.ms }), peak.ms > 0 {
             VStack(alignment: .leading, spacing: Theme.spaceS) {
                 SectionLabel(title: "月ごとの再生時間",
